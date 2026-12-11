@@ -82,6 +82,39 @@
     margin: 1.5vh;
     border: 0.3vw solid #FF3300;
     border-radius: 1.5vw;
+
+    /* Bezugspunkt für den Close-Button; z-index hebt die Warnung über
+       .timer-container, der dieselbe Grid-Zelle überdeckt und sonst Klicks abfängt */
+    position: relative;
+    z-index: 1;
+}
+
+/* Close-Button oben rechts innerhalb des roten Rahmens */
+.email-app .stress_warning .close-btn {
+    position: absolute;
+    top: 0.5vw;
+    right: 0.5vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    padding: 0.3rem;
+
+    background: #FFFFFF;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.email-app .stress_warning .close-btn:hover {
+    background: #F0F0F0;
+}
+
+.email-app #display_close_button {
+    width: 100%;
+    height: 100%;
 }
 
 .email-app #heart_icon {

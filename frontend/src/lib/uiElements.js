@@ -15,7 +15,8 @@ export const FOLDER_ID = {
 };
 
 export const BUTTON_ID = {
-  timer: 201
+  timer: 201,
+  banner: 202
 };
 
 /** Link im Text der E-Mail emailID */

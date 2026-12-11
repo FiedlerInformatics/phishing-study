@@ -1,5 +1,9 @@
 <script>
   import { page } from '$app/state';
+  import { FIRST_CONDITION } from '$lib/studyConfig';
+
+  const isFirst = FIRST_CONDITION === 'stressless';
+  const position = isFirst ? 'first' : 'second';
 
   const condition = $derived(
       page.url.searchParams.get('condition')
@@ -140,8 +144,9 @@
   <main class="content">
     <section class="content_box">
         <p>
-            Thank you for participating in the first practical task of the study.
+            Thank you for participating in the {position} practical task of the study.
             In the next step, you will be asked to complete a short questionnaire about your experience with the task.
+            {#if !isFirst}<br>Those are the same questions as after the first email task.{/if}
         </p> 
         
         <h3>Task Load Index Assessment</h3>
@@ -164,13 +169,17 @@
         <p>
             There are no right or wrong answers. Please work independently and make
             the decisions that best reflect your own judgement.
+            {#if !isFirst}
+            <br><br>
+            Think about the differences between the first and second practical email task and how you experienced the change in the stress level.
+            {/if}
         </p>
     </section>
 
     <section class="content_box next_step">
         <h2>First step</h2>
         <p>
-            The link below opens the NASA-TLX questionnaire. Please enter your
+            The link below opens the {position} NASA-TLX questionnaire. Please enter your
             answers, complete every field, and select <strong>Submit</strong> to
             continue to the next part of the study.
         </p>

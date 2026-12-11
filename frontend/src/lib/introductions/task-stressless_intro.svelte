@@ -1,3 +1,9 @@
+<script>
+  import { FIRST_CONDITION } from '$lib/studyConfig';
+  const isFirst = FIRST_CONDITION === 'stressless';
+  const position = isFirst ? 'first' : 'second';
+</script>
+
 <style>
   * {
     font-family: Arial, Helvetica, sans-serif;
@@ -123,15 +129,18 @@
 
 <div class="page">
   <header class="top">
-    <h1>Welcome to the first practical task</h1>
+    <h1>Welcome to the {position} practical task</h1>
   </header>
 
   <main class="content">
     
     <section class="content_box">
-      <h3>Thank you for submitting the demographic questionnaire</h3>
+      <h3>{isFirst ? 'Thank you for submitting the demographic questionnaire' : 'Thank you for submitting the questionnaire'}</h3>
       <p>
-        In the first practical assigment, you take the role of an employee of a company.
+        {#if !isFirst}
+        You will complete the same practical task as in the first part, but under different conditions.<br><br>
+        {/if}
+        In the {position} practical assignment, you take the role of an employee of a company.
         Your task will be to read through a set of emails of your manager and decide which emails are relevant for the business and which are not.<br>
         You will be asked to mark the relevant emails and deleting the irreleant ones by moving them into the corresponding folders.
         <br><br>
@@ -147,7 +156,7 @@
         //target="_blank"
         //rel = "noopener noreferrer" 
         href="/task_routes/task-stressless-route">
-        Start the first practical task
+        Start the {position} practical task
       </a>
     </section>
 

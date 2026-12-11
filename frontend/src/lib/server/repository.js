@@ -6,7 +6,7 @@ import { writeFileSync, readFileSync, rmSync } from 'node:fs';
 
 const stmt = {
   // PARTICIPANT
-  insertParticipant: db.prepare('INSERT INTO PARTICIPANT (participantID) VALUES (?)'),
+  insertParticipant: db.prepare('INSERT INTO PARTICIPANT (participantID, taskOrder) VALUES (?, ?)'),
 
   // TASK
   insertTask: db.prepare(`INSERT INTO TASK (participantID, condition, taskStart)
@@ -57,9 +57,12 @@ function required(body, ...fields) {
 }
 var participantID = null;
 /** Legt einen Teilnehmer mit pseudonymer ID an. */
-export function createParticipant() {
+export function createParticipant(body) {
+  if (typeof body?.stressFirst !== 'boolean') {
+    throw new BadRequest('stressFirst fehlt oder ist kein Boolean');
+  }
   participantID = 'P-' + randomBytes(3).toString('hex');
-  stmt.insertParticipant.run(participantID);
+  stmt.insertParticipant.run(participantID, body.stressFirst ? 'stress-first' : 'stressless-first');
   return { participantID };
 }
 

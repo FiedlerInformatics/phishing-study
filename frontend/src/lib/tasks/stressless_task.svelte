@@ -35,7 +35,7 @@
   let activeFolder = $state('inbox')
 
   //Timer
-  const DURATION_MS = 2 * 60 * 1000;
+  const DURATION_MS = 5 * 60 * 1000;
 
   let { sessionId } = $props();
   let remaining = $state(DURATION_MS);

@@ -48,7 +48,6 @@ declare module '$env/static/private' {
 	export const npm_config_noproxy: string;
 	export const HOME: string;
 	export const CONDA_SHLVL: string;
-	export const OLDPWD: string;
 	export const DESKTOP_SESSION: string;
 	export const npm_package_json: string;
 	export const GNOME_SHELL_SESSION_MODE: string;
@@ -103,6 +102,7 @@ declare module '$env/static/private' {
 	export const CONDA_PYTHON_EXE: string;
 	export const SHELL: string;
 	export const LC_NAME: string;
+	export const INSIDE_NAUTILUS_PYTHON: string;
 	export const npm_lifecycle_event: string;
 	export const npm_package_version: string;
 	export const QT_ACCESSIBILITY: string;
@@ -225,7 +225,6 @@ declare module '$env/dynamic/private' {
 		npm_config_noproxy: string;
 		HOME: string;
 		CONDA_SHLVL: string;
-		OLDPWD: string;
 		DESKTOP_SESSION: string;
 		npm_package_json: string;
 		GNOME_SHELL_SESSION_MODE: string;
@@ -280,6 +279,7 @@ declare module '$env/dynamic/private' {
 		CONDA_PYTHON_EXE: string;
 		SHELL: string;
 		LC_NAME: string;
+		INSIDE_NAUTILUS_PYTHON: string;
 		npm_lifecycle_event: string;
 		npm_package_version: string;
 		QT_ACCESSIBILITY: string;

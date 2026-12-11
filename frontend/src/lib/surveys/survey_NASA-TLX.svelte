@@ -1,6 +1,7 @@
 <script>
     import {goto} from '$app/navigation';
     import { submitSurvey } from '$lib/api';
+    import { FIRST_CONDITION , SECOND_CONDITION} from '$lib/studyConfig';
 
     const startTime = new Date().toISOString();   // SURVEY_SESSION.startTime
     let saveError = '';
@@ -78,9 +79,9 @@
             return;
         }
 
-         if (condition === 'stressless') {
-            goto('/introductions_routes/task-stress_intro-route');
-        } else if (condition === 'stress') {
+        if (condition === FIRST_CONDITION) {
+            goto(`/introductions_routes/task-${SECOND_CONDITION}_intro-route`);
+        } else {
             goto('/introductions_routes/ATI_intro-route');
         }
 

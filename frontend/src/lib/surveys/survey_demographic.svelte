@@ -4,6 +4,7 @@
   //import {navigate} from "svelte-routing";
   import {goto} from '$app/navigation';
   import { submitSurvey } from '$lib/api';
+  import {FIRST_CONDITION} from '$lib/studyConfig'
 
   const SURVEY_ID = 1;                          // SURVEY: 'demographic/BFI-10'
   const startTime = new Date().toISOString();   // SURVEY_SESSION.startTime
@@ -84,7 +85,7 @@
         6: askIndustry ? industry : null,             // nur Nicht-Studierende
         7: resolved_native_language
       });
-      goto('/introductions_routes/task-stressless_intro-route');
+      goto(`/introductions_routes/task-${FIRST_CONDITION}_intro-route`);
       return true;
     } catch (e) {
       console.error(e);

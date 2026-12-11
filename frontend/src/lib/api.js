@@ -1,4 +1,5 @@
 // Client-Seite der Server-API. Feldnamen entsprechen den Spalten in schema.sql.
+import { STRESS_FIRST } from './studyConfig';
 
 const KEY = 'participantID';
 
@@ -22,7 +23,7 @@ async function send(url, body, method = 'POST') {
 
 /** PARTICIPANT anlegen; die participantID gilt für diesen Browser-Tab. */
 export async function createParticipant() {
-  const { participantID } = await send('/api/participants', {});
+  const { participantID } = await send('/api/participants', { stressFirst: STRESS_FIRST });
   sessionStorage.setItem(KEY, participantID);
   return participantID;
 }

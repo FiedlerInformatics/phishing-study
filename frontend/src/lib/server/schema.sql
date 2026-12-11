@@ -3,7 +3,8 @@ PRAGMA foreign_keys = ON;
 --------------------- PARTICIPANT ------------------------------------------------------------------------
 
 CREATE TABLE IF NOT EXISTS PARTICIPANT (
-  participantID TEXT PRIMARY KEY
+  participantID TEXT PRIMARY KEY,
+  taskOrder     TEXT NOT NULL CHECK (taskOrder IN ('stressless-first', 'stress-first'))
 );
 ----------------------------------------------------------------------------------------------------------
 
@@ -232,11 +233,7 @@ INSERT OR IGNORE INTO UI_ELEMENT (elementID, elementType, elementName) VALUES
   (29, 'email', 'Mail 29'), (30, 'email', 'Mail 30'), (31, 'email', 'Mail 31'), (32, 'email', 'Mail 32'),
   (33, 'email', 'Mail 33'), (34, 'email', 'Mail 34'), (35, 'email', 'Mail 35'), (36, 'email', 'Mail 36');
 
--- Weitere UI-Elemente der Tasks. Im Markup gekennzeichnet mit data-ui-element={elementID},
--- im Frontend zentral in src/lib/uiElements.js – beide Stellen müssen übereinstimmen.
---   101–109  Ordner
---   201      Buttons
---   300 + n  Link im Text von Mail n (nur Mails mit Link in emails.json)
+-- data-ui-element={elementID},
 INSERT OR IGNORE INTO UI_ELEMENT (elementID, elementType, elementName) VALUES
   (101, 'folder', 'Inbox'),
   (102, 'folder', 'Important'),
@@ -248,6 +245,7 @@ INSERT OR IGNORE INTO UI_ELEMENT (elementID, elementType, elementName) VALUES
   (108, 'folder', 'Notes'),
   (109, 'folder', 'Tags'),
   (201, 'button', 'Timer'),
+  (202, 'button', 'Banner'),
   (301, 'link', 'Link Mail 1'),  (302, 'link', 'Link Mail 2'),  (303, 'link', 'Link Mail 3'),
   (304, 'link', 'Link Mail 4'),  (305, 'link', 'Link Mail 5'),  (306, 'link', 'Link Mail 6'),
   (307, 'link', 'Link Mail 7'),  (308, 'link', 'Link Mail 8'),  (309, 'link', 'Link Mail 9'),

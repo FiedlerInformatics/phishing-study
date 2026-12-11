@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   viewBox="-5 -10 94.117996 94.106003"
+   id="svg8"
+   sodipodi:docname="close-icon.svg"
+   width="94.117996"
+   height="94.106003"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs12" />
+  <sodipodi:namedview
+     id="namedview10"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="4.9445096"
+     inkscape:cx="13.954872"
+     inkscape:cy="64.516003"
+     inkscape:window-width="1920"
+     inkscape:window-height="1111"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg8" />
+  <path
+     d="M 42.059,-10 C 16.086,-10 -5,11.074 -5,37.047 -5,63.02 16.086,84.106 42.059,84.106 68.032,84.106 89.118,63.02 89.118,37.047 89.118,11.074 68.032,-10 42.059,-10 Z m 0,2.9297 c 24.383,0 44.117,19.734 44.117,44.117 0,24.383 -19.734,44.117 -44.117,44.117 -24.383,0 -44.117,-19.734 -44.117,-44.117 0,-24.383 19.734,-44.117 44.117,-44.117 z M 25.95,19.4607 c -0.39062,0 -0.76953,0.15625 -1.043,0.43359 -0.57031,0.57422 -0.57031,1.5 0,2.0742 l 15.078,15.082 -15.078,15.078 c -0.27734,0.27344 -0.43359,0.64844 -0.43359,1.0391 0,0.39066 0.15625,0.76562 0.43359,1.043 0.57422,0.57031 1.5,0.57031 2.0742,0 l 15.086,-15.078 15.074,15.078 h -0.0039 c 0.27734,0.27734 0.65234,0.43359 1.043,0.43359 0.39066,0 0.76562,-0.15625 1.043,-0.43359 0.27734,-0.27734 0.43359,-0.65234 0.43359,-1.043 0,-0.39066 -0.15625,-0.76562 -0.43359,-1.0391 l -15.078,-15.074 15.078,-15.074 c 0.27734,-0.27734 0.43359,-0.65234 0.43359,-1.043 0,-0.39062 -0.15625,-0.76562 -0.43359,-1.043 -0.27734,-0.27734 -0.65234,-0.43359 -1.043,-0.43359 -0.39066,0 -0.76562,0.15625 -1.043,0.43359 l -15.078,15.078 -15.082,-15.078 h 0.0039 C 26.70776,19.62105 26.33667,19.4648 25.95,19.4609 Z"
+     id="path2" />
+</svg>

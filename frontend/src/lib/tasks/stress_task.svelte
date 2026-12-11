@@ -24,6 +24,8 @@
   import star_icon from './assets/star-icon.svg'
   import heart_icon from './assets/heart-icon.svg'
   import importantMail_icon from './assets/important_mail-icon.svg'
+  import close_icon from './assets/close-icon.svg'
+
   import emailsRaw from '$lib/emails.json'
 
   import Button_start from '$lib/components/Button_start.svelte';
@@ -39,8 +41,11 @@
   // aktueller Puls aus der einzigen HR-Verbindung im Layout
   const heartRate = $derived(hr.bpm);
 
+  // true, sobald die Warnung per Close-Button geschlossen wurde (bleibt bis Task-Ende zu)
+  let displayClosed = $state(false);
+
   const bpmWarningVisible = $derived(
-    heartRate !== null && heartRate >= CRITICAL_HEART_RATE
+    !displayClosed && heartRate !== null && heartRate >= CRITICAL_HEART_RATE
   );
 
   // TASK anlegen -> Tracking starten -> Timer starten.
@@ -86,7 +91,7 @@
   }
 
   //Timer
-  const DURATION_MS = 1 * 60 * 1000;
+  const DURATION_MS = 2.5 * 60 * 1000;
 
   let { sessionId } = $props();
   let remaining = $state(DURATION_MS);
@@ -171,6 +176,12 @@ function start() {
     }
     draggedEmail = null
   }
+
+  // blendet nur die Puls-Warnung aus; Timer/Countdown bleiben unberührt
+  function closeDisplay() {
+    displayClosed = true;
+  }
+
 </script>
 
 <div class="email-app">
@@ -187,7 +198,11 @@ function start() {
     </section>
 
   {#if bpmWarningVisible}
-    <div class="stress_warning" role="alert" aria-live="polite">
+    <div  class="stress_warning"
+          role="alert" aria-live="polite"
+          data-ui-element={BUTTON_ID.banner}
+    >
+      
       <img id="heart_icon" src={heart_icon} alt="heart icon">
 
       <div id="bpm_display">
@@ -198,6 +213,11 @@ function start() {
         <h2>You seem stressed!</h2>
         <h3>You may be vulnerable to fraud and cyber attacks</h3>
       </div>
+
+      <button class="close-btn" onclick={closeDisplay} aria-label="Close warning">
+        <img id="display_close_button" src={close_icon} alt="" aria-hidden="true">
+      </button>
+
     </div>
   {/if}
     

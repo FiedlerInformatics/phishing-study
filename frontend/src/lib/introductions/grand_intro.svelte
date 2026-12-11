@@ -2,6 +2,7 @@
   import * as fs from 'fs';
   import { goto } from '$app/navigation';
   import { createParticipant } from '$lib/api';
+  import {STRESS_FIRST} from '$lib/studyConfig'
 
   let error = $state('');
   let busy = $state(false);
@@ -208,4 +209,7 @@
       {#if error}<p class="error">{error}</p>{/if}
     </section>
   </main>
+  <small style="position: fixed; right: 8px; bottom: 4px; color: #aaa;">
+    {STRESS_FIRST ? 'R2' : 'R1'}
+  </small>
 </div>

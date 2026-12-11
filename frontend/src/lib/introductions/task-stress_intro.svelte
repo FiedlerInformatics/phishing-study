@@ -1,3 +1,8 @@
+<script>
+  import { FIRST_CONDITION } from "$lib/studyConfig";
+  const isFirst = FIRST_CONDITION === 'stress';
+  const position = isFirst ? 'first' : 'second';
+</script>
 <style>
   * {
     font-family: Arial, Helvetica, sans-serif;
@@ -123,21 +128,23 @@
 
 <div class="page">
   <header class="top">
-    <h1>Welcome to the second practical task</h1>
+    <h1>Welcome to the {position} practical task</h1>
   </header>
 
   <main class="content">
     
     <section class="content_box">
-        <h3>Thank you for submitting your information</h3>
+        <h3>{isFirst ? 'Thank you for submitting the demographic questionnaire' : 'Thank you for submitting the questionnaire'}</h3>
 
         <h2>Fictional scenario and task description</h2>
 
         <p>
-            In the second part of the study, you will asked to complete the same practical task as in the first part.
+            {#if !isFirst}
+            In the second part of the study, you will be asked to complete the same practical task as in the first part.
             However, this time you will be asked to complete the task under different conditions.<br>
             <br>
             <b>The scenario will be the same as in the first practical task:</b><br>
+            {/if}
             
             You take the role of an employee of a company.
             Your task will be to read through a set of emails of your manager and decide which emails are relevant for the business and which are not.<br>
@@ -154,7 +161,7 @@
       <a
         class="action-link"
         href="/task_routes/task-stress-route">
-        Start the second practical task
+        Start the {position} practical task
       </a>
     </section>
 
