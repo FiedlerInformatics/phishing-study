@@ -85,7 +85,8 @@
         6: askIndustry ? industry : null,             // nur Nicht-Studierende
         7: resolved_native_language
       });
-      goto(`/introductions_routes/task-${FIRST_CONDITION}_intro-route`);
+      //goto(`/introductions_routes/task-${FIRST_CONDITION}_intro-route`);  // Alter Link zur Task-Einführung
+      goto('/introductions_routes/video_intro-route'); // Link zur Video-Einführung
       return true;
     } catch (e) {
       console.error(e);
