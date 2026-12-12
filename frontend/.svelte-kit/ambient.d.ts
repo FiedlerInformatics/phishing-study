@@ -55,6 +55,7 @@ declare module '$env/static/private' {
 	export const LC_MONETARY: string;
 	export const npm_config_userconfig: string;
 	export const npm_config_local_prefix: string;
+	export const DBUS_STARTER_BUS_TYPE: string;
 	export const SYSTEMD_EXEC_PID: string;
 	export const GSM_SKIP_SSH_AGENT_WORKAROUND: string;
 	export const DBUS_SESSION_BUS_ADDRESS: string;
@@ -62,7 +63,6 @@ declare module '$env/static/private' {
 	export const _CE_M: string;
 	export const _CONDA_ROOT: string;
 	export const COLOR: string;
-	export const GNOME_KEYRING_CONTROL: string;
 	export const IM_CONFIG_PHASE: string;
 	export const WAYLAND_DISPLAY: string;
 	export const FORCE_COLOR: string;
@@ -119,6 +119,7 @@ declare module '$env/static/private' {
 	export const npm_execpath: string;
 	export const XDG_CONFIG_DIRS: string;
 	export const CONDA_EXE: string;
+	export const DBUS_STARTER_ADDRESS: string;
 	export const XDG_DATA_DIRS: string;
 	export const npm_config_global_prefix: string;
 	export const LC_NUMERIC: string;
@@ -232,6 +233,7 @@ declare module '$env/dynamic/private' {
 		LC_MONETARY: string;
 		npm_config_userconfig: string;
 		npm_config_local_prefix: string;
+		DBUS_STARTER_BUS_TYPE: string;
 		SYSTEMD_EXEC_PID: string;
 		GSM_SKIP_SSH_AGENT_WORKAROUND: string;
 		DBUS_SESSION_BUS_ADDRESS: string;
@@ -239,7 +241,6 @@ declare module '$env/dynamic/private' {
 		_CE_M: string;
 		_CONDA_ROOT: string;
 		COLOR: string;
-		GNOME_KEYRING_CONTROL: string;
 		IM_CONFIG_PHASE: string;
 		WAYLAND_DISPLAY: string;
 		FORCE_COLOR: string;
@@ -296,6 +297,7 @@ declare module '$env/dynamic/private' {
 		npm_execpath: string;
 		XDG_CONFIG_DIRS: string;
 		CONDA_EXE: string;
+		DBUS_STARTER_ADDRESS: string;
 		XDG_DATA_DIRS: string;
 		npm_config_global_prefix: string;
 		LC_NUMERIC: string;
