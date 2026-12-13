@@ -158,7 +158,7 @@
             </p>
             <a 
                 class="action-link"
-                href="/introductions_routes/video-route"
+                href="/video_routes/video-route"
                 >Open the video
             </a>
 

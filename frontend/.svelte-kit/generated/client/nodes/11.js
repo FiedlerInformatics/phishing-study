@@ -1,1 +1,1 @@
-export { default as component } from "../../../../src/routes/introductions_routes/video_intro-route/+page.svelte";
+export { default as component } from "../../../../src/routes/introductions_routes/video_second_intro-route/+page.svelte";

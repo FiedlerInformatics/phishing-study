@@ -1,7 +1,7 @@
 <script>
     import {goto} from '$app/navigation';
     import { submitSurvey } from '$lib/api';
-    import { FIRST_CONDITION , SECOND_CONDITION} from '$lib/studyConfig';
+    import { FIRST_CONDITION } from '$lib/studyConfig';
 
     const startTime = new Date().toISOString();   // SURVEY_SESSION.startTime
     let saveError = '';
@@ -80,7 +80,9 @@
         }
 
         if (condition === FIRST_CONDITION) {
-            goto(`/introductions_routes/task-${SECOND_CONDITION}_intro-route`);
+            // Nach der ersten Bedingung: Erholungsvideo, danach (video_second.svelte)
+            // die Aufgabe der zweiten Bedingung (SECOND_CONDITION).
+            goto('/introductions_routes/video_second_intro-route');
         } else {
             goto('/introductions_routes/ATI_intro-route');
         }

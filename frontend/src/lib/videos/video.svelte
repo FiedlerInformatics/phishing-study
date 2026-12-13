@@ -3,7 +3,7 @@
     import { goto } from '$app/navigation';
     import { FIRST_CONDITION } from '$lib/studyConfig';
 
-    const VIDEO_ID = 'tnHlB8aQp3Y';
+    const VIDEO_ID = 'tnHlB8aQp3Y'; // beach video
     const VIDEO_DURATION_MS = 5 * 60 * 1000;
     const NEXT_PAGE = `/introductions_routes/task-${FIRST_CONDITION}_intro-route`;
 

@@ -44,10 +44,12 @@ declare module '$env/static/private' {
 	export const npm_config_user_agent: string;
 	export const XDG_SESSION_TYPE: string;
 	export const npm_node_execpath: string;
+	export const CLUTTER_DISABLE_MIPMAPPED_TEXT: string;
 	export const SHLVL: string;
 	export const npm_config_noproxy: string;
 	export const HOME: string;
 	export const CONDA_SHLVL: string;
+	export const OLDPWD: string;
 	export const DESKTOP_SESSION: string;
 	export const npm_package_json: string;
 	export const GNOME_SHELL_SESSION_MODE: string;
@@ -55,7 +57,6 @@ declare module '$env/static/private' {
 	export const LC_MONETARY: string;
 	export const npm_config_userconfig: string;
 	export const npm_config_local_prefix: string;
-	export const DBUS_STARTER_BUS_TYPE: string;
 	export const SYSTEMD_EXEC_PID: string;
 	export const GSM_SKIP_SSH_AGENT_WORKAROUND: string;
 	export const DBUS_SESSION_BUS_ADDRESS: string;
@@ -102,7 +103,6 @@ declare module '$env/static/private' {
 	export const CONDA_PYTHON_EXE: string;
 	export const SHELL: string;
 	export const LC_NAME: string;
-	export const INSIDE_NAUTILUS_PYTHON: string;
 	export const npm_lifecycle_event: string;
 	export const npm_package_version: string;
 	export const QT_ACCESSIBILITY: string;
@@ -119,7 +119,6 @@ declare module '$env/static/private' {
 	export const npm_execpath: string;
 	export const XDG_CONFIG_DIRS: string;
 	export const CONDA_EXE: string;
-	export const DBUS_STARTER_ADDRESS: string;
 	export const XDG_DATA_DIRS: string;
 	export const npm_config_global_prefix: string;
 	export const LC_NUMERIC: string;
@@ -222,10 +221,12 @@ declare module '$env/dynamic/private' {
 		npm_config_user_agent: string;
 		XDG_SESSION_TYPE: string;
 		npm_node_execpath: string;
+		CLUTTER_DISABLE_MIPMAPPED_TEXT: string;
 		SHLVL: string;
 		npm_config_noproxy: string;
 		HOME: string;
 		CONDA_SHLVL: string;
+		OLDPWD: string;
 		DESKTOP_SESSION: string;
 		npm_package_json: string;
 		GNOME_SHELL_SESSION_MODE: string;
@@ -233,7 +234,6 @@ declare module '$env/dynamic/private' {
 		LC_MONETARY: string;
 		npm_config_userconfig: string;
 		npm_config_local_prefix: string;
-		DBUS_STARTER_BUS_TYPE: string;
 		SYSTEMD_EXEC_PID: string;
 		GSM_SKIP_SSH_AGENT_WORKAROUND: string;
 		DBUS_SESSION_BUS_ADDRESS: string;
@@ -280,7 +280,6 @@ declare module '$env/dynamic/private' {
 		CONDA_PYTHON_EXE: string;
 		SHELL: string;
 		LC_NAME: string;
-		INSIDE_NAUTILUS_PYTHON: string;
 		npm_lifecycle_event: string;
 		npm_package_version: string;
 		QT_ACCESSIBILITY: string;
@@ -297,7 +296,6 @@ declare module '$env/dynamic/private' {
 		npm_execpath: string;
 		XDG_CONFIG_DIRS: string;
 		CONDA_EXE: string;
-		DBUS_STARTER_ADDRESS: string;
 		XDG_DATA_DIRS: string;
 		npm_config_global_prefix: string;
 		LC_NUMERIC: string;

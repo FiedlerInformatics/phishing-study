@@ -1,0 +1,1 @@
+export { default as component } from "../../../../src/routes/video_routes/video_second-route/+page.svelte";

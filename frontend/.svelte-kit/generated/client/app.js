@@ -25,7 +25,9 @@ export const nodes = [
 	() => import('./nodes/13'),
 	() => import('./nodes/14'),
 	() => import('./nodes/15'),
-	() => import('./nodes/16')
+	() => import('./nodes/16'),
+	() => import('./nodes/17'),
+	() => import('./nodes/18')
 ];
 
 export const server_loads = [];
@@ -39,13 +41,15 @@ export const dictionary = {
 		"/introductions_routes/grand_intro-route": [7],
 		"/introductions_routes/task-stress_intro-route": [8],
 		"/introductions_routes/task-stressless_intro-route": [9],
-		"/introductions_routes/video-route": [10],
-		"/introductions_routes/video_intro-route": [11],
+		"/introductions_routes/video_intro-route": [10],
+		"/introductions_routes/video_second_intro-route": [11],
 		"/surveys_routes/ATI_route": [12],
 		"/surveys_routes/NASA-TLX_survey-route": [13],
 		"/surveys_routes/survey_demographic-route": [14],
 		"/task_routes/task-stress-route": [15],
-		"/task_routes/task-stressless-route": [16]
+		"/task_routes/task-stressless-route": [16],
+		"/video_routes/video-route": [17],
+		"/video_routes/video_second-route": [18]
 	};
 
 export const hooks = {
