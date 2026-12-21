@@ -4,7 +4,9 @@ PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS PARTICIPANT (
   participantID TEXT PRIMARY KEY,
-  taskOrder     TEXT NOT NULL CHECK (taskOrder IN ('stressless-first', 'stress-first'))
+  taskOrder     TEXT NOT NULL CHECK (taskOrder IN ('stressless-first', 'stress-first')),
+  warningMode   TEXT CHECK (warningMode IN ('none', 'physio', 'random')),
+  warningSedd   TEXT INTEGER 
 );
 ----------------------------------------------------------------------------------------------------------
 
@@ -171,8 +173,87 @@ CREATE TABLE IF NOT EXISTS POINT_EVENT(
   elementID     INTEGER REFERENCES UI_ELEMENT(elementID) ON DELETE SET NULL
 );
 ----------------------------------------------------------------------------------------------------------
+
+--------------------- DISTRESS-DETECTION --------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS STUDY_PHASE (
+  phaseID         INTEGER PRIMARY KEY,
+  participantID   TEXT NOT NULL REFERENCES PARTICIPANT(participantID) ON DELETE CASCADE,
+  
+  phase           TEXT NOT NULL CHECK (phase IN ('setup', 'calibration', 'baseline', 'recovery')),
+  phaseStart      TEXT NOT NULL,
+  phaseEnd        TEXT NOT NULL,
+  contactRatio    REAL,
+  ignoredRatio    REAL,
+
+  UNIQUE (participantID, phase)
+);
+
+CREATE TABLE IF NOT EXISTS DISTRESS_BASELINE(
+  participantID   TEXT PRIMARY KEY REFERENCES PARTICIPANT(participantID) ON DELETE CASCADE,
+  
+  baselineStart   TEXT NOT NULL,      -- Videostart + BASELINE_DISCARD_SEC
+  baselineEnd     TEXT NOT NULL,      -- Videoende
+  pipeline        TEXT NOT NULL,      -- NeuroKit2-Version und Filterparameter
+  nRr             INTEGER NOT NULL,
+  nIgnored        INTEGER NOT NULL,
+  ignoredRatio    REAL,
+  nWindows        INTEGER NOT NULL,
+  nValidWindows   INTEGER NOT NULL,
+  hrThreshold     REAL,               -- T_HR    = Minimum der Fenster-HR (bpm)
+  rmssdThreshold  REAL,               -- T_RMSSD = Median der Fenster-RMSSD (ms)
+  hrFactor        REAL NOT NULL,      -- HR_FACTOR beim Berechnen
+  rmssdFactor     REAL NOT NULL,      -- RMSSD_FACTOR beim Berechnen
+  windowSec       INTEGER NOT NULL
+);
+
+-- ignored beats
+CREATE TABLE IF NOT EXISTS RR_FLAG(
+  rrID      INTEGER NOT NULL REFERENCES RR_INTERVAL(rrID) ON DELETE CASCADE,
+  
+  run       TEXT NOT NULL CHECK (run IN ('baseline', 'offline')),
+  pipeline  TEXT NOT NULL,
+  reason    TEXT NOT NULL,            
+  
+  PRIMARY KEY (rrID, run, pipeline)
+);
+
+CREATE TABLE IF NOT EXISTS DISTRESS_WINDOW(
+  windowID     INTEGER PRIMARY KEY,
+  taskID       INTEGER NOT NULL REFERENCES TASK(taskID) ON DELETE CASCADE,
+
+  source       TEXT NOT NULL CHECK (source IN ('live', 'offline')),
+  windowStart  TEXT NOT NULL,
+  windowEnd    TEXT NOT NULL,
+  nRr          INTEGER NOT NULL,
+  nIgnored     INTEGER NOT NULL,
+  nPairs       INTEGER NOT NULL,
+  meanHR       REAL,                  
+  rmssd        REAL,
+  hrFlag       INTEGER CHECK (hrFlag IN (0, 1)),
+  rmssdFlag    INTEGER CHECK (rmssdFlag IN (0, 1)),
+  level        INTEGER CHECK (level IN (0, 1, 2))   
+);
+
+CREATE TABLE IF NOT EXISTS WARNING_EVENT(
+  warningID   INTEGER PRIMARY KEY,
+  taskID      INTEGER NOT NULL REFERENCES TASK(taskID) ON DELETE CASCADE,
+  
+  cause       TEXT NOT NULL CHECK (cause IN ('physio', 'random')),
+  plannedAt   TEXT,                   -- nur 'random': geplanter Zeitpunkt
+  level       INTEGER CHECK (level IN (0, 1, 2)),   -- Stufe des letzten Fensters beim Anzeigen
+  shownAt     TEXT NOT NULL,
+  closedAt    TEXT,
+  closedBy    TEXT CHECK (closedBy IN ('button', 'levelDrop', 'timeout', 'taskEnd'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_rr_time     ON RR_INTERVAL(recordingID, rrTime);
+
+CREATE INDEX IF NOT EXISTS idx_window_task ON DISTRESS_WINDOW(taskID, windowStart);
 ----------------------------------------------------------------------------------------------------------
 
+
+----------------------------------------------------------------------------------------------------------
 ------------ INITIALIZATION ------------------------------------------------------------------------------
 
 INSERT INTO SURVEY (surveyID, surveyType) VALUES
